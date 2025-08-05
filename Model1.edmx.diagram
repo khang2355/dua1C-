@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ebdca38d254c490aae39a7fbdbc4459a" Name="Diagram1">
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.ChamCong" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.HinhThucThanhToan" Width="1.5" PointX="3.75" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.HoaDon" Width="1.5" PointX="6" PointY="4.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.HoaDonChiTiet" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.KhachHang" Width="1.5" PointX="3.75" PointY="12.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.KhuyenMai" Width="1.5" PointX="1.5" PointY="9" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.NhanVien" Width="1.5" PointX="0.75" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.PhieuNhapHang" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.SanPham" Width="1.5" PointX="0.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.SanPhamChiTiet" Width="1.5" PointX="6" PointY="0.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.sysdiagrams" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__ChamCong__MaNhan__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__HoaDon__ID_HinhT__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__HoaDon__ID_NhanV__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__HoaDon__MaKhachH__48CFD27E" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__HoaDonChi__MaHoa__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__HoaDonChi__ID_Sa__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__SanPham__ID_Khuy__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__PhieuNhap__ID_Nh__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__PhieuNhap__ID_Sa__412EB0B6" ManuallyRouted="false" />
+        <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__SanPhamCh__ID_Sa__3C69FB99" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
