@@ -209,5 +209,56 @@ namespace dua1C_
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("xoa_HoaDon", maHoaDonParameter);
         }
+    
+        public virtual ObjectResult<chon_HDCT_Result> chon_HDCT()
+        {
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<chon_HDCT_Result>("chon_HDCT");
+        }
+    
+        public virtual int sua_HDCT(Nullable<int> maHoaDon, Nullable<int> iD_SanPhamChiTiet, Nullable<int> soLuong, Nullable<decimal> giaBan)
+        {
+            var maHoaDonParameter = maHoaDon.HasValue ?
+                new ObjectParameter("MaHoaDon", maHoaDon) :
+                new ObjectParameter("MaHoaDon", typeof(int));
+    
+            var iD_SanPhamChiTietParameter = iD_SanPhamChiTiet.HasValue ?
+                new ObjectParameter("ID_SanPhamChiTiet", iD_SanPhamChiTiet) :
+                new ObjectParameter("ID_SanPhamChiTiet", typeof(int));
+    
+            var soLuongParameter = soLuong.HasValue ?
+                new ObjectParameter("SoLuong", soLuong) :
+                new ObjectParameter("SoLuong", typeof(int));
+    
+            var giaBanParameter = giaBan.HasValue ?
+                new ObjectParameter("GiaBan", giaBan) :
+                new ObjectParameter("GiaBan", typeof(decimal));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sua_HDCT", maHoaDonParameter, iD_SanPhamChiTietParameter, soLuongParameter, giaBanParameter);
+        }
+    
+        public virtual int them_HDCT(Nullable<int> maHDCT, Nullable<int> maHoaDon, Nullable<int> iDSanPham, Nullable<int> soLuong, Nullable<decimal> giaBan)
+        {
+            var maHDCTParameter = maHDCT.HasValue ?
+                new ObjectParameter("MaHDCT", maHDCT) :
+                new ObjectParameter("MaHDCT", typeof(int));
+    
+            var maHoaDonParameter = maHoaDon.HasValue ?
+                new ObjectParameter("MaHoaDon", maHoaDon) :
+                new ObjectParameter("MaHoaDon", typeof(int));
+    
+            var iDSanPhamParameter = iDSanPham.HasValue ?
+                new ObjectParameter("IDSanPham", iDSanPham) :
+                new ObjectParameter("IDSanPham", typeof(int));
+    
+            var soLuongParameter = soLuong.HasValue ?
+                new ObjectParameter("SoLuong", soLuong) :
+                new ObjectParameter("SoLuong", typeof(int));
+    
+            var giaBanParameter = giaBan.HasValue ?
+                new ObjectParameter("GiaBan", giaBan) :
+                new ObjectParameter("GiaBan", typeof(decimal));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("them_HDCT", maHDCTParameter, maHoaDonParameter, iDSanPhamParameter, soLuongParameter, giaBanParameter);
+        }
     }
 }

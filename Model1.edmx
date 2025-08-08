@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-      <Schema Namespace="CuaHangTienLoi_CircleKModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+    <Schema Namespace="CuaHangTienLoi_CircleKModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="ChamCong">
           <Key>
             <PropertyRef Name="MaChamCong" />
@@ -237,6 +237,7 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Function Name="chon_HDCT" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="chon_HoaDon" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
         <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
         <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
@@ -269,6 +270,12 @@
           <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
         </Function>
         <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sua_HDCT" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MaHoaDon" Type="int" Mode="In" />
+          <Parameter Name="ID_SanPhamChiTiet" Type="int" Mode="In" />
+          <Parameter Name="SoLuong" Type="int" Mode="In" />
+          <Parameter Name="GiaBan" Type="decimal" Mode="In" />
+        </Function>
         <Function Name="sua_HoaDon" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="MaHoaDon" Type="bigint" Mode="In" />
           <Parameter Name="MaKhachHang" Type="int" Mode="In" />
@@ -276,6 +283,13 @@
           <Parameter Name="ID_HinhThucThanhToan" Type="int" Mode="In" />
           <Parameter Name="NgayBan" Type="date" Mode="In" />
           <Parameter Name="TrangThai" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="them_HDCT" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="MaHDCT" Type="int" Mode="In" />
+          <Parameter Name="MaHoaDon" Type="int" Mode="In" />
+          <Parameter Name="IDSanPham" Type="int" Mode="In" />
+          <Parameter Name="SoLuong" Type="int" Mode="In" />
+          <Parameter Name="GiaBan" Type="decimal" Mode="In" />
         </Function>
         <Function Name="them_HoaDon" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="MaKhachHang" Type="int" Mode="In" />
@@ -340,8 +354,7 @@
             <End Role="SanPhamChiTiet" EntitySet="SanPhamChiTiet" />
           </AssociationSet>
         </EntityContainer>
-      </Schema>
-    </edmx:StorageModels>
+      </Schema></edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="CuaHangTienLoi_CircleKModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -696,7 +709,21 @@
             <Parameter Name="TrangThai" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="xoa_HoaDon">
-            <Parameter Name="MaHoaDon" Mode="In" Type="Int64" />
+          <Parameter Name="MaHoaDon" Mode="In" Type="Int64" />
+          </FunctionImport>
+          <FunctionImport Name="chon_HDCT" ReturnType="Collection(CuaHangTienLoi_CircleKModel.chon_HDCT_Result)" />
+          <FunctionImport Name="sua_HDCT">
+            <Parameter Name="MaHoaDon" Mode="In" Type="Int32" />
+            <Parameter Name="ID_SanPhamChiTiet" Mode="In" Type="Int32" />
+            <Parameter Name="SoLuong" Mode="In" Type="Int32" />
+            <Parameter Name="GiaBan" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="them_HDCT">
+            <Parameter Name="MaHDCT" Mode="In" Type="Int32" />
+            <Parameter Name="MaHoaDon" Mode="In" Type="Int32" />
+            <Parameter Name="IDSanPham" Mode="In" Type="Int32" />
+            <Parameter Name="SoLuong" Mode="In" Type="Int32" />
+            <Parameter Name="GiaBan" Mode="In" Type="Decimal" />
           </FunctionImport>
         </EntityContainer>
         <ComplexType Name="chon_HoaDon_Result">
@@ -717,6 +744,12 @@
           <Property Type="Int32" Name="ID" Nullable="false" />
           <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
           <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="chon_HDCT_Result">
+          <Property Type="Int32" Name="MaHoaDon" Nullable="false" />
+          <Property Type="Int32" Name="ID_SanPhamChiTiet" Nullable="false" />
+          <Property Type="Int32" Name="SoLuong" Nullable="true" />
+          <Property Type="Decimal" Name="GiaBan" Nullable="true" Precision="18" Scale="2" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -885,6 +918,18 @@
           <FunctionImportMapping FunctionImportName="sua_HoaDon" FunctionName="CuaHangTienLoi_CircleKModel.Store.sua_HoaDon" />
           <FunctionImportMapping FunctionImportName="them_HoaDon" FunctionName="CuaHangTienLoi_CircleKModel.Store.them_HoaDon" />
           <FunctionImportMapping FunctionImportName="xoa_HoaDon" FunctionName="CuaHangTienLoi_CircleKModel.Store.xoa_HoaDon" />
+          <FunctionImportMapping FunctionImportName="chon_HDCT" FunctionName="CuaHangTienLoi_CircleKModel.Store.chon_HDCT">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="CuaHangTienLoi_CircleKModel.chon_HDCT_Result">
+                <ScalarProperty Name="MaHoaDon" ColumnName="MaHoaDon" />
+                <ScalarProperty Name="ID_SanPhamChiTiet" ColumnName="ID_SanPhamChiTiet" />
+                <ScalarProperty Name="SoLuong" ColumnName="SoLuong" />
+                <ScalarProperty Name="GiaBan" ColumnName="GiaBan" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sua_HDCT" FunctionName="CuaHangTienLoi_CircleKModel.Store.sua_HDCT" />
+          <FunctionImportMapping FunctionImportName="them_HDCT" FunctionName="CuaHangTienLoi_CircleKModel.Store.them_HDCT" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

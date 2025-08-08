@@ -13,7 +13,7 @@
         <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.KhuyenMai" Width="1.5" PointX="1.5" PointY="9" IsExpanded="true" />
         <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.NhanVien" Width="1.5" PointX="0.75" PointY="4.875" IsExpanded="true" />
         <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.PhieuNhapHang" Width="1.5" PointX="3" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.SanPham" Width="1.5" PointX="0.75" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.SanPham" Width="1.5" PointX="3.75" PointY="16" IsExpanded="true" />
         <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.SanPhamChiTiet" Width="1.5" PointX="6" PointY="0.875" IsExpanded="true" />
         <EntityTypeShape EntityType="CuaHangTienLoi_CircleKModel.sysdiagrams" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
         <AssociationConnector Association="CuaHangTienLoi_CircleKModel.FK__ChamCong__MaNhan__5165187F" ManuallyRouted="false" />
